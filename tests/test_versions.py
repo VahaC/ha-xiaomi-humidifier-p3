@@ -9,6 +9,8 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "custom_components" / "xiaomi_humidifier_p3" / "manifest.json"
 PACKAGE_JSON = ROOT / "card" / "package.json"
+README = ROOT / "README.md"
+CHANGELOG = ROOT / "CHANGELOG.md"
 CARD_SOURCE = ROOT / "card" / "src" / "xiaomi-humidifier-p3-card.ts"
 BUNDLE = ROOT / "custom_components" / "xiaomi_humidifier_p3" / "frontend" / "xiaomi-humidifier-p3-card.js"
 
@@ -34,3 +36,15 @@ def test_built_bundle_contains_the_version() -> None:
     assert f'"{version}"' in bundle or f"'{version}'" in bundle, (
         f"{BUNDLE.name} does not contain version {version}; run 'npm run build' in card/"
     )
+
+
+def test_readme_badge_shows_the_version() -> None:
+    version = _manifest_version()
+    readme = README.read_text(encoding="utf-8")
+    assert (
+        f"[![Version {version}](https://img.shields.io/badge/version-{version}-blue)](CHANGELOG.md)" in readme
+    )
+
+
+def test_changelog_has_the_version() -> None:
+    assert f"## [{_manifest_version()}]" in CHANGELOG.read_text(encoding="utf-8")

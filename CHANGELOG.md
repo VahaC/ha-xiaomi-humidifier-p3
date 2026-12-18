@@ -33,5 +33,6 @@ First version.
   registered automatically: three layouts (ring, compact, tank), mode and clean buttons, target
   humidity, chips for water, filter, child lock and screen. It needs only the humidifier entity.
 - `tools/probe.py`: a read-only check of the connection without Home Assistant.
+- Integration icon, and screenshots of the card in the README.
 
 [0.1.0]: https://github.com/VahaC/ha-xiaomi-humidifier-p3/releases/tag/v0.1.0

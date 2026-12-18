@@ -103,6 +103,30 @@ const stub = Card.getStubConfig({ states, entities });
 for (const card of cards) {
   card.setConfig({ type: 'custom:xiaomi-humidifier-p3-card', ...stub, layout: card.dataset.layout });
 }
+
+// README screenshots: ?shot&state=constant|clean|drying|low_water&theme=dark&lang=uk
+// (tools/screenshots.py opens these pages).
+const params = new URLSearchParams(location.search);
+switch (params.get('state')) {
+  case 'constant':
+    handle('set_mode', { entity_id: H, mode: 'constant' });
+    break;
+  case 'clean':
+    handle('set_mode', { entity_id: H, mode: 'clean_sleep' });
+    set(DRY, '27');
+    break;
+  case 'drying':
+    handle('turn_off', { entity_id: H });
+    set(DRY, '24');
+    break;
+  case 'low_water':
+    handle('turn_off', { entity_id: H });
+    set(DRY, '0');
+    set(WATER, 'on');
+    break;
+}
+if (params.get('theme') === 'dark') document.documentElement.classList.add('dark');
+if (params.get('lang') === 'uk') language = 'uk';
 push();
 
 let saved: State | undefined;

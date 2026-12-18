@@ -1,5 +1,6 @@
 # Xiaomi Humidifier P3
 
+[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue)](CHANGELOG.md)
 [![Validate](https://github.com/VahaC/ha-xiaomi-humidifier-p3/actions/workflows/validate.yml/badge.svg)](https://github.com/VahaC/ha-xiaomi-humidifier-p3/actions/workflows/validate.yml)
 [![Tests](https://github.com/VahaC/ha-xiaomi-humidifier-p3/actions/workflows/tests.yml/badge.svg)](https://github.com/VahaC/ha-xiaomi-humidifier-p3/actions/workflows/tests.yml)
 
@@ -19,6 +20,10 @@ What you get:
 
 The integration talks miIO (UDP port 54321) with its own small client. It needs no extra Python
 packages and no other integration.
+
+![The card in its three layouts: ring, compact and tank](docs/images/card-layouts.png)
+
+More in [Screenshots](#screenshots).
 
 ## Requirements
 
@@ -234,6 +239,38 @@ card-mod: `--p3-on-color`, `--p3-off-color`, `--p3-fan-color`, `--p3-clean-color
 
 The card is in English and Ukrainian and follows the language of your Home Assistant profile.
 
+### Screenshots
+
+Every picture shows the three layouts side by side: `ring`, `compact` and `tank`.
+
+**Strong mode**
+
+![Strong mode in the three layouts](docs/images/card-layouts.png)
+
+**Constant humidity**, with the target on the ring, on the bar and as a slider
+
+![Constant humidity mode with the target humidity](docs/images/card-constant.png)
+
+**Clean loop running**, with the minutes of filter drying that are left
+
+![Clean sleep mode with 27 minutes of drying left](docs/images/card-clean.png)
+
+**Turned off, the fan still dries the filter**
+
+![The humidifier is off and dries its filter for 24 more minutes](docs/images/card-drying.png)
+
+**Off with an empty tank**: the water chip turns into a warning
+
+![The humidifier is off and asks for a water refill](docs/images/card-low-water.png)
+
+**Dark theme**
+
+![Constant humidity mode in the dark theme](docs/images/card-dark.png)
+
+**Dark theme, Ukrainian, clean loop running**
+
+![Clean loop in the dark theme with the Ukrainian translation](docs/images/card-dark-clean-uk.png)
+
 ## Migrating from xiaomi-p3-humidifier-card
 
 The earlier setup around
@@ -320,14 +357,18 @@ npm run typecheck && npm test && npm run build   # writes the bundle into the in
 npm run demo                                     # the card with simulated entities, port 5180
 ```
 
+The screenshots in `docs/images` are taken from that demo: with `npm run demo` running, run
+`python tools/screenshots.py` (needs Chrome or Edge and the `pillow` package).
+
 The Home Assistant test harness does not run on Windows. Use Docker there:
 
 ```
 docker run --rm -v "${PWD}:/src" -w /src python:3.14-slim sh -c "pip install -q -r requirements_test.txt && python -m pytest tests -q"
 ```
 
-The version lives in four places that a test keeps equal: `manifest.json`, `card/package.json`,
-`CARD_VERSION` in the card source and the built bundle.
+The version lives in several places that a test keeps equal: `manifest.json`,
+`card/package.json`, `CARD_VERSION` in the card source, the built bundle, the version badge at
+the top of this file and the heading in `CHANGELOG.md`.
 
 ## License
 
