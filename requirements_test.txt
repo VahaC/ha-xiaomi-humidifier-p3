@@ -1,0 +1,6 @@
+# Test and lint requirements (Python 3.14).
+# pytest-homeassistant-custom-component pins homeassistant (0.13.375 -> 2026.10.4),
+# pytest and pytest-asyncio. The integration itself has no extra runtime packages:
+# it uses "cryptography", which Home Assistant core always installs.
+pytest-homeassistant-custom-component==0.13.375
+ruff==0.17.8

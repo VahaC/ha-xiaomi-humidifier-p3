@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xiaomi Humidifier P3 card demo</title>
+    <style>
+      :root {
+        --primary-color: #03a9f4;
+        --primary-text-color: #212121;
+        --secondary-text-color: #727272;
+        --divider-color: rgba(0, 0, 0, 0.12);
+        --card-background-color: #fff;
+        --warning-color: #ffa600;
+        --page: #f1f3f6;
+      }
+      :root.dark {
+        --primary-text-color: #e1e1e1;
+        --secondary-text-color: #9b9b9b;
+        --divider-color: rgba(255, 255, 255, 0.14);
+        --card-background-color: #1c1c1e;
+        --page: #111;
+      }
+      body {
+        margin: 0;
+        padding: 20px;
+        background: var(--page);
+        color: var(--primary-text-color);
+        font-family: Roboto, 'Segoe UI', sans-serif;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        font-size: 13px;
+      }
+      .toolbar button {
+        padding: 6px 12px;
+        border: 1px solid var(--divider-color);
+        border-radius: 8px;
+        background: var(--card-background-color);
+        color: inherit;
+        cursor: pointer;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 380px));
+        gap: 20px;
+        align-items: start;
+      }
+      h3 {
+        margin: 0 0 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--secondary-text-color);
+      }
+      ha-card {
+        display: block;
+        border: 1px solid var(--divider-color);
+        border-radius: 12px;
+        background: var(--card-background-color);
+      }
+      /* `?shot` hides the controls for README screenshots. */
+      .shot .toolbar,
+      .shot #log {
+        display: none;
+      }
+      #log {
+        margin-top: 20px;
+        font: 12px/1.5 ui-monospace, Consolas, monospace;
+        color: var(--secondary-text-color);
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <span>Simulate</span>
+      <button data-sim="water">Low water</button>
+      <button data-sim="tick">Drying −5 min</button>
+      <button data-sim="offline">Unavailable</button>
+      <label>Humidity <input id="hum" type="range" min="20" max="80" value="35" /></label>
+      <button data-sim="theme">Dark / light</button>
+      <button data-sim="lang">EN / UK</button>
+    </div>
+    <div class="grid">
+      <div>
+        <h3>layout: ring</h3>
+        <xiaomi-humidifier-p3-card data-layout="ring"></xiaomi-humidifier-p3-card>
+      </div>
+      <div>
+        <h3>layout: compact</h3>
+        <xiaomi-humidifier-p3-card data-layout="compact"></xiaomi-humidifier-p3-card>
+      </div>
+      <div>
+        <h3>layout: tank</h3>
+        <xiaomi-humidifier-p3-card data-layout="tank"></xiaomi-humidifier-p3-card>
+      </div>
+    </div>
+    <div id="log"></div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "title": "Xiaomi Humidifier P3",
+        "description": "Home Assistant talks to the humidifier directly over your local network. You need its IP address and its 32-character token. [How to get the token]({token_guide_url})",
+        "data": {
+          "host": "IP address",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Give the humidifier a fixed address in your router so it does not change.",
+          "token": "32 hexadecimal characters. It changes when the humidifier is paired with Mi Home again."
+        }
+      },
+      "reconfigure": {
+        "title": "Xiaomi Humidifier P3",
+        "description": "Change the IP address or the token of this humidifier. [How to get the token]({token_guide_url})",
+        "data": {
+          "host": "IP address",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Give the humidifier a fixed address in your router so it does not change.",
+          "token": "32 hexadecimal characters. It changes when the humidifier is paired with Mi Home again."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No answer from this address. Check the IP address and that the humidifier is on the same network as Home Assistant.",
+      "invalid_token": "The device answers, but not to this token. Check the token: it changes when the humidifier is paired with Mi Home again.",
+      "invalid_token_format": "The token must be exactly 32 hexadecimal characters (0-9, a-f).",
+      "wrong_model": "This device is not a Xiaomi Humidifier P3 (xiaomi.humidifier.p3).",
+      "unknown": "Unexpected answer from the device. Check the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This humidifier is already set up.",
+      "reconfigure_successful": "The settings were saved.",
+      "wrong_device": "This address belongs to a different humidifier than the one being reconfigured."
+    }
+  },
+  "entity": {
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "mode": {
+            "state": {
+              "constant": "Constant humidity",
+              "sleep": "Sleep",
+              "strong": "Strong",
+              "clean_sleep": "Clean sleep",
+              "clean_strong": "Clean strong"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "filter_life": {
+        "name": "Filter life"
+      },
+      "fan_dry_time": {
+        "name": "Filter drying time left"
+      },
+      "fault": {
+        "name": "Fault",
+        "state": {
+          "no_faults": "No faults",
+          "motor_fault": "Motor fault",
+          "pump_fault": "Pump fault",
+          "pump_fail": "Pump failure",
+          "pause": "Paused"
+        }
+      }
+    },
+    "binary_sensor": {
+      "water_low": {
+        "name": "Low water"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Child lock"
+      },
+      "screen": {
+        "name": "Screen"
+      },
+      "buzzer": {
+        "name": "Buzzer"
+      },
+      "over_wet_protect": {
+        "name": "Over-wet protection"
+      }
+    },
+    "select": {
+      "screen_brightness": {
+        "name": "Screen brightness",
+        "state": {
+          "dim": "Dim",
+          "normal": "Normal"
+        }
+      }
+    },
+    "number": {
+      "off_delay": {
+        "name": "Switch-off timer"
+      }
+    },
+    "button": {
+      "reset_filter": {
+        "name": "Reset filter life"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The humidifier did not accept the command: {error}"
+    },
+    "water_low": {
+      "message": "The water tank is empty. Refill it before starting the clean loop."
+    },
+    "unknown_mode": {
+      "message": "Unknown mode: {mode}"
+    },
+    "no_answer": {
+      "message": "No answer from the humidifier at {host}."
+    },
+    "no_answer_token": {
+      "message": "The humidifier at {host} answers, but not to the stored token. If it was paired with Mi Home again, enter the new token with Reconfigure."
+    },
+    "wrong_model": {
+      "message": "The device reports the model {model}; this integration supports xiaomi.humidifier.p3 only."
+    }
+  }
+}

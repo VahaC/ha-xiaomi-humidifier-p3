@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node (card)
+node_modules/
+card/dist/
+.npm/
+.vite/
+
+# Local tooling / editors / OS
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# The built card bundle IS committed (the store installs it):
+#   custom_components/xiaomi_humidifier_p3/frontend/xiaomi-humidifier-p3-card.js

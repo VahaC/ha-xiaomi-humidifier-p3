@@ -1,0 +1,76 @@
+{
+  "entity": {
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "mode": {
+            "state": {
+              "constant": "mdi:water-percent",
+              "sleep": "mdi:weather-night",
+              "strong": "mdi:weather-windy",
+              "clean_sleep": "mdi:shimmer",
+              "clean_strong": "mdi:shimmer"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "filter_life": {
+        "default": "mdi:air-filter"
+      },
+      "fan_dry_time": {
+        "default": "mdi:timer-sand"
+      },
+      "fault": {
+        "default": "mdi:alert-circle-outline"
+      }
+    },
+    "binary_sensor": {
+      "water_low": {
+        "default": "mdi:water",
+        "state": {
+          "on": "mdi:water-alert"
+        }
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "default": "mdi:lock-open-variant",
+        "state": {
+          "on": "mdi:lock"
+        }
+      },
+      "screen": {
+        "default": "mdi:lightbulb-outline",
+        "state": {
+          "on": "mdi:lightbulb-on"
+        }
+      },
+      "buzzer": {
+        "default": "mdi:volume-off",
+        "state": {
+          "on": "mdi:volume-high"
+        }
+      },
+      "over_wet_protect": {
+        "default": "mdi:water-off-outline"
+      }
+    },
+    "select": {
+      "screen_brightness": {
+        "default": "mdi:brightness-6"
+      }
+    },
+    "number": {
+      "off_delay": {
+        "default": "mdi:timer-off-outline"
+      }
+    },
+    "button": {
+      "reset_filter": {
+        "default": "mdi:air-filter"
+      }
+    }
+  }
+}
