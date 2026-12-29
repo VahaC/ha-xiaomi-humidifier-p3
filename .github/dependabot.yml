@@ -9,6 +9,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Must match the version Home Assistant core pins: bump it by hand together
+      # with pytest-homeassistant-custom-component (see requirements_test.txt).
+      - dependency-name: habluetooth
 
   - package-ecosystem: npm
     directory: /card

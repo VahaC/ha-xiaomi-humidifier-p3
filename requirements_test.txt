@@ -3,4 +3,8 @@
 # pytest and pytest-asyncio. The integration itself has no extra runtime packages:
 # it uses "cryptography", which Home Assistant core always installs.
 pytest-homeassistant-custom-component==0.13.375
+# The test harness patches habluetooth internals, so habluetooth must match the version
+# Home Assistant core pins in package_constraints.txt (2026.10.4 -> 7.1.2). Bump it
+# together with pytest-homeassistant-custom-component.
+habluetooth==7.1.2
 ruff==0.17.8
